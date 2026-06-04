@@ -4,53 +4,32 @@ gsap.registerPlugin(
   ScrollToPlugin
 );
 
+const isMobile = window.innerWidth <= 768;
+
 const smoother = ScrollSmoother.create({
   wrapper: "#smooth-wrapper",
   content: "#smooth-content",
-  smooth: 1.7,
-  effects: true
+  smooth: isMobile ? 0 : 1.7,
+  effects: !isMobile
 });
 
 
 
-document.querySelector(".nav-home")
-.addEventListener("click", (e) => {
-
+document.querySelector(".nav-home")?.addEventListener("click", (e) => {
   e.preventDefault();
-
-  gsap.to(window, {
-    duration: 1,
-    scrollTo: "#home",
-    ease: "power3.inOut"
-  });
-
+  smoother.scrollTo("#home", true);
 });
 
-document.querySelector(".nav-services")
-.addEventListener("click", (e) => {
-
+document.querySelector(".nav-services")?.addEventListener("click", (e) => {
   e.preventDefault();
-
-  gsap.to(window, {
-    duration: 1,
-    scrollTo: "#servicos",
-    ease: "power3.inOut"
-  });
-
+  smoother.scrollTo("#servicos", true);
 });
 
-document.querySelector(".nav-contact")
-.addEventListener("click", (e) => {
-
+document.querySelector(".nav-contact")?.addEventListener("click", (e) => {
   e.preventDefault();
-
-  gsap.to(window, {
-    duration: 1,
-    scrollTo: "#contato",
-    ease: "power3.inOut"
-  });
-
+  smoother.scrollTo("#contato", true);
 });
+
 
 
 
@@ -65,13 +44,13 @@ gsap.to(".card", {
   duration: 1,
   stagger: 0.2,
   ease: "power3.out",
-
   scrollTrigger: {
     trigger: ".cards",
     start: "top 80%",
     toggleActions: "play none none reverse"
   }
 });
+
 
 
 
@@ -84,16 +63,13 @@ gsap.from(".hero-content", {
   ease: "power4.out"
 });
 
-scrollTo: "#contato"
 
 
-const isMobile = window.innerWidth <= 930;
 
 const cards = gsap.utils.toArray(".card");
 
 cards.forEach((card) => {
 
-  // estado inicial SEMPRE resetado
   gsap.set(card, {
     opacity: 0,
     y: 50

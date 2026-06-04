@@ -7,6 +7,8 @@
     
 }
 
+
+
 html, body {
   overflow-x: hidden;
 }
@@ -21,6 +23,9 @@ header {
 body{
     background-color:#020115;
     
+}
+nav, nav * {
+  user-select: none;
 }
 
 .nav{
@@ -120,19 +125,19 @@ body{
   margin-left: auto;
   margin-right: auto;
   width: fit-content;
-
   padding: 16px 32px;
   border-radius: 32px;
-
   background: linear-gradient(to bottom right, #F97316, #EA580C);
   color: white;
   text-decoration: none;
-
   box-shadow: 0 0 30px rgba(255, 106, 0, 0.35);
  margin-top: 22px;
   cursor: pointer;
-
   transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 9999;
+   touch-action: manipulation;
 }
 
 .btn-primary:hover {
