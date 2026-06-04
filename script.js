@@ -1,8 +1,4 @@
-gsap.registerPlugin(
-  ScrollTrigger,
-  ScrollSmoother,
-  ScrollToPlugin
-);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
 
 const isMobile = window.innerWidth <= 768;
 
@@ -12,7 +8,6 @@ const smoother = ScrollSmoother.create({
   smooth: isMobile ? 0 : 1.7,
   effects: !isMobile
 });
-
 
 
 document.querySelector(".nav-home")?.addEventListener("click", (e) => {
@@ -30,30 +25,6 @@ document.querySelector(".nav-contact")?.addEventListener("click", (e) => {
   smoother.scrollTo("#contato", true);
 });
 
-
-
-
-gsap.set(".card", {
-  opacity: 0,
-  y: 50
-});
-
-gsap.to(".card", {
-  opacity: 1,
-  y: 0,
-  duration: 1,
-  stagger: 0.2,
-  ease: "power3.out",
-  scrollTrigger: {
-    trigger: ".cards",
-    start: "top 80%",
-    toggleActions: "play none none reverse"
-  }
-});
-
-
-
-
 gsap.from(".hero-content", {
   opacity: 0,
   y: -50,
@@ -64,42 +35,18 @@ gsap.from(".hero-content", {
 });
 
 
-
-
-const cards = gsap.utils.toArray(".card");
-
-cards.forEach((card) => {
-
-  gsap.set(card, {
-    opacity: 0,
-    y: 50
-  });
-
-  ScrollTrigger.create({
-    trigger: ".cards",
-    start: "top 85%",
-    end: "bottom 10%",
-
-    onEnter: () => {
-      if (isMobile) {
-        gsap.to(".card", {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          stagger: 0.2,
-          ease: "power3.out"
-        });
-      }
-    },
-
-    onLeaveBack: () => {
-      if (isMobile) {
-        gsap.set(".card", {
-          opacity: 0,
-          y: 50
-        });
-      }
+gsap.fromTo(".card",
+  { opacity: 0, y: 50 },
+  {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: ".cards",
+      start: "top 80%",
+      toggleActions: "play none none reverse"
     }
-  });
-
-});
+  }
+);
